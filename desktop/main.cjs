@@ -101,7 +101,34 @@ function createWindow() {
     if (!isAppPage(url)) event.preventDefault();
   });
   window.webContents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
-  window.once('ready-to-show', () => window.show());
+  let startupFailed = false;
+  let pageReady = false;
+  const startupError = async () => {
+    if (startupFailed || pageReady || window.isDestroyed()) return;
+    startupFailed = true;
+    const choice = dialog.showMessageBoxSync({
+      type: 'error', title, message: 'Не удалось запустить окно «Перелёта».',
+      detail: 'Проверьте, что архив распакован целиком. В браузере можно сравнить VCF и JSON и сохранить новые контакты. Подключение по USB и запись в iCloud там недоступны.',
+      buttons: ['Открыть версию для файлов', 'Закрыть'], defaultId: 0, cancelId: 1,
+    });
+    if (choice === 0) {
+      const error = await shell.openPath(path.join(path.dirname(process.execPath), 'Perelet.html')).catch(() => true);
+      if (error) dialog.showErrorBox(title, 'Откройте Perelet.html из папки приложения в браузере.');
+    }
+    app.quit();
+  };
+  window.once('ready-to-show', () => {
+    if (!startupFailed) window.show();
+  });
+  window.webContents.once('did-finish-load', () => { pageReady = true; });
+  window.webContents.on('render-process-gone', () => {
+    if (!pageReady) return void startupError();
+    if (window.isDestroyed() || finishingStateWrites) return;
+    if (!usbWritePending) {
+      dialog.showErrorBox(title, 'Работа окна прервалась. После перезапуска сравните списки заново.');
+      app.quit();
+    }
+  });
   window.on('close', (event) => {
     if (!usbWritePending) return;
     event.preventDefault();
@@ -111,10 +138,7 @@ function createWindow() {
     });
   });
   window.once('closed', () => { mainWindow = null; });
-  window.loadURL(startPage).catch(() => {
-    dialog.showErrorBox(title, 'Не удалось открыть интерфейс. Распакуйте приложение целиком и запустите его снова.');
-    app.quit();
-  });
+  window.loadURL(startPage).catch(startupError);
 }
 
 async function chooseFiles(kind) {
@@ -288,13 +312,19 @@ function registerCommands() {
       usbWritePending = true;
       try {
         return await devices.writeIphone(vcardText(text), (verified, total) => {
-          if (!mainWindow || mainWindow.isDestroyed()) return;
+          if (!mainWindow || mainWindow.isDestroyed() || mainWindow.webContents.isCrashed()) return;
           mainWindow.setProgressBar(verified / total);
           mainWindow.webContents.send('contacts:write-progress', verified, total);
         });
       } finally {
         usbWritePending = false;
-        if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setProgressBar(-1);
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.setProgressBar(-1);
+          if (mainWindow.webContents.isCrashed()) {
+            dialog.showErrorBox(title, 'Во время переноса окно закрылось. Перед новой записью перечитайте адресную книгу и сравните списки.');
+            app.quit();
+          }
+        }
       }
     },
     openTelegramExport: () => devices.openTelegramExport(),

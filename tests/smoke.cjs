@@ -1,5 +1,5 @@
 'use strict';
-const { app, dialog } = require('electron');
+const { app, dialog, BrowserWindow } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -12,6 +12,7 @@ const fail = (err) => {
 };
 app.setPath('appData', run);
 dialog.showErrorBox = (_, message) => fail(new Error(message));
+dialog.showMessageBoxSync = (options) => fail(new Error(options.message || 'Unexpected dialog'));
 dialog.showSaveDialog = async () => ({ canceled: false, filePath: path.join(run, 'sample.vcf') });
 process.on('uncaughtException', fail);
 process.on('unhandledRejection', fail);
@@ -39,7 +40,7 @@ const fake = {
   },
 };
 require('./product/device-services.cjs').createDeviceServices = () => fake;
-app.on('browser-window-created', (_, win) => {
+app.once('browser-window-created', (_, win) => {
   win.show = () => {};
   const contents = win.webContents;
   contents.on('did-fail-load', (_ev, code, reason, url) => log('LOAD: ' + [code, reason, url].join(' ')));
@@ -104,6 +105,26 @@ app.on('browser-window-created', (_, win) => {
     await js("document.querySelector('[data-nav=history]').click()");
     await until("!document.getElementById('saved-box').hidden && document.getElementById('history-list').textContent.includes('iCloud')");
     log('PASS changed account, refresh without duplicates, encrypted history');
+    const browser = new BrowserWindow({
+      show: false, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+    });
+    await browser.loadFile(path.join(run, 'Perelet.html'));
+    const count = await browser.webContents.executeJavaScript(`(async () => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([handmade()], 'example.vcf', {type: 'text/vcard'}));
+      const input = document.getElementById('android-file');
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change'));
+      document.getElementById('empty-iphone').click();
+      document.getElementById('compare').click();
+      for (let i = 0; i < 50 && document.getElementById('results').hidden; i++) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      return document.querySelector('[data-category=fresh] span').textContent.trim();
+      function handmade() { return ${JSON.stringify(vcard('Browser', '110'))}; }
+    })()`);
+    assert.equal(count, '1');
+    log('PASS offline HTML with synthetic VCF');
     log('PASS');
     app.exit(0);
   });

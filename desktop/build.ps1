@@ -17,6 +17,8 @@ $checks = Join-Path $cache "SHASUMS256-$electronVersion.txt"
 $archivePath = Join-Path $cache $file
 $release = "https://github.com/electron/electron/releases/download/v$electronVersion"
 $target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
+& node (Join-Path $source 'build.mjs')
+if ($LASTEXITCODE -ne 0) { throw 'Could not build offline page.' }
 New-Item -ItemType Directory -Force -Path $cache | Out-Null
 
 if (-not (Test-Path -LiteralPath $checks)) {
@@ -90,6 +92,7 @@ try {
     & (Join-Path $PSScriptRoot 'prepare-telegram.ps1') -Destination $telegramRuntime | Out-Null
     # Keep upstream Electron bytes intact. The app supplies its own window title and icon.
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'guide.txt') -Destination $staging
+    Copy-Item -LiteralPath (Join-Path $source 'Perelet.html') -Destination $staging
     New-Item -ItemType File -Path (Join-Path $staging '.contact-transfer-build') | Out-Null
 
     if (Test-Path -LiteralPath $target) {
