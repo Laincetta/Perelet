@@ -2,7 +2,7 @@
 
 Перенос контактов Android и Telegram на iPhone с компьютера под Windows x64. «Перелёт» сравнивает списки, исключает точные дубли и показывает похожие записи рядом. Вы решаете, какие из них добавить отдельными карточками.
 
-[Скачать выпуск для Windows](https://github.com/Laincetta/Perelet/releases/latest) · [Инструкция для Windows](desktop/guide.txt) · [Работа с файлами в браузере](Инструкция.md)
+[Скачать для Windows или браузера](https://github.com/Laincetta/Perelet/releases) · [Инструкция для Windows](desktop/guide.txt) · [Работа с файлами в браузере](Инструкция.md)
 
 ![Перелёт](desktop/renderer/hero.png)
 

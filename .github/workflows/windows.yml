@@ -1,7 +1,7 @@
 name: Windows
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/v*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -10,6 +10,8 @@ jobs:
   test:
     runs-on: windows-latest
     timeout-minutes: 18
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,3 +39,46 @@ jobs:
             dist/qa/home.png
             dist/qa/review.png
           if-no-files-found: ignore
+      - name: Package verified release branch
+        id: package
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+        shell: pwsh
+        run: |
+          $version = (Get-Content desktop/package.json -Raw | ConvertFrom-Json).version
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $env:GITHUB_REF_NAME -ne "release/v$version") { throw 'Unexpected release branch' }
+          python desktop/package-release.py
+          if ($LASTEXITCODE) { throw 'Failed to package' }
+          Copy-Item "releases/v$version.md" dist/notes.md
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        if: steps.package.outputs.tag
+        with:
+          name: release-files
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+          path: |
+            dist/Perelet-*.zip
+            dist/SHA256SUMS.txt
+            dist/notes.md
+  preview:
+    needs: test
+    if: github.repository == 'Laincetta/Perelet' && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v') && needs.test.outputs.tag
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+      - name: Check archives
+        run: sha256sum --check SHA256SUMS.txt
+      - name: Publish new preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Перелёт ${TAG#v} · Windows и браузер" --notes-file notes.md \
+            Perelet-*.zip SHA256SUMS.txt
