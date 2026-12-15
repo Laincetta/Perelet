@@ -1,0 +1,39 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test matching, formats and simulated iCloud
+        run: node --test tests/*.test.*
+      - name: Create offline page
+        run: node build.mjs
+      - name: Assemble portable application
+        run: ./desktop/build.ps1
+      - name: Test packaged UI with isolated data
+        run: ./tests/smoke.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test
+          path: |
+            dist/qa/smoke.txt
+            dist/qa/home.png
+            dist/qa/review.png
+          if-no-files-found: ignore

@@ -1,0 +1,8 @@
+{
+  "name": "perelet",
+  "productName": "Перелёт",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Windows-приложение для переноса контактов с Android на iPhone",
+  "main": "main.cjs"
+}

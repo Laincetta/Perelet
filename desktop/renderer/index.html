@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Перелёт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-devices" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="12" height="17" rx="2.4"/>
+      <rect x="12" y="7" width="9" height="14" rx="2" fill="var(--nav-bg)"/>
+      <path d="M7.5 17h2m6 1h2"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24">
+      <path d="M3 9h18M3 18V6a2 2 0 0 1 2-2h4l2.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+    </symbol>
+    <symbol id="icon-checklist" viewBox="0 0 24 24">
+      <path d="m3 6 1.6 1.5L7 4.7M11 6h10M3 12l1.6 1.5L7 10.7M11 12h10M3 18l1.6 1.5L7 16.7M11 18h10"/>
+    </symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24">
+      <path d="M3 4v5h5m-5 0a9 9 0 1 1 .6 7.1M12 7v5l3.5 2.1"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M9.3 9a2.8 2.8 0 0 1 5.5.6c0 2.4-2.8 2.3-2.8 4.3m0 3h.01" />
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2a21 21 0 0 0 8 3.2v6.2c0 4.9-3.5 8.6-8 10.3-4.5-1.7-8-5.4-8-10.3V5.4a21 21 0 0 0 8-3.2Zm-3.8 9.5 2.6 2.6 5-5"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 3.5v5h-5m5 0a8.6 8.6 0 0 0-16.5 2M4 20.5v-5h5m-5 0a8.6 8.6 0 0 0 16.5-2"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M10 8.5v7l5.5-3.5Z"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7 18.5h11a4.5 4.5 0 0 0 .4-9 6.6 6.6 0 0 0-12.8-.2A4.7 4.7 0 0 0 7 18.5Z"/>
+    </symbol>
+    <symbol id="icon-usb" viewBox="0 0 24 24">
+      <path d="M8 3h8v6H8zM6 9h12v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zm6 8v4"/>
+    </symbol>
+    <symbol id="icon-android" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M.6 17.8a11.5 11.5 0 0 1 5.8-9.2L4.3 5a.6.6 0 1 1 1-.6L7.5 8a11.7 11.7 0 0 1 9 0l2.2-3.6a.6.6 0 1 1 1 .6l-2.1 3.6a11.5 11.5 0 0 1 5.8 9.2Zm5.3-4.6a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm10.2 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z"/>
+    </symbol>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <path d="M12.4 6.3c-.1-1.4.5-2.8 1.4-3.7A5.7 5.7 0 0 1 17.4.8 5.6 5.6 0 0 1 16 4.6a5.1 5.1 0 0 1-3.6 1.7Zm.2 1.1c1.2 0 2.5-1.1 4.4-1.1a5.8 5.8 0 0 1 4.4 2.3 5 5 0 0 0-2.6 4.4 5.1 5.1 0 0 0 3.1 4.6c-.5 1.4-1.1 2.5-2 3.7-.9 1.1-1.7 2-3 2-1.4 0-2.2-.9-4.3-.9s-2.8.9-4.2.9c-1.3 0-2.3-1.1-3.1-2.2-2-2.7-3.3-6.6-2.6-9.8.7-3.2 3-5 5.6-5 1.7 0 3.1 1.1 4.3 1.1Z"/>
+    </symbol>
+    <symbol id="icon-telegram" viewBox="0 0 24 24">
+      <path d="M2.2 10.8 20.4 3c1.4-.6 2.2.2 2 1.6L19.3 20c-.3 1.5-1.2 1.7-2.3 1l-6.7-5c-.6-.5-.8-1 0-1.8l7.2-6.7c.5-.5.1-.7-.4-.4l-9.3 6.1c-.7.4-1.3.4-2.1.1l-3.5-1.1c-1.3-.4-1.3-1 0-1.4Z"/>
+    </symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="brand" type="button" data-view="devices" aria-label="Перелёт, главный экран">
+        <img src="mark.png" alt="" width="44" height="44">
+        <span>Перелёт<small>Перенос контактов</small></span>
+      </button>
+      <nav class="navigation" aria-label="Разделы">
+        <button type="button" data-nav="devices" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-devices"></use></svg> Устройства</button>
+        <button type="button" data-nav="files"><svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg> Файлы</button>
+        <button type="button" data-nav="review"><svg class="icon" aria-hidden="true"><use href="#icon-checklist"></use></svg> Проверка <b id="nav-count" hidden></b></button>
+        <button type="button" data-nav="history"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg> История</button>
+      </nav>
+      <div class="sidebar-end">
+        <button type="button" class="help-link" data-nav="help"><svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg> Как подключить</button>
+        <span class="version">Перелёт <span>v1.3.0</span></span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span id="route-label">Устройства</span>
+        <span id="session-label" hidden></span>
+        <span class="local"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Сравнение на компьютере</span>
+      </header>
+      <main>
+        <section id="devices-view" class="screen" aria-labelledby="devices-title">
+          <div class="hero">
+            <div class="hero-content">
+              <h1 id="devices-title" tabindex="-1">Контакты на новый iPhone</h1>
+              <p>Сравните списки Android и iPhone. «Перелёт» исключит точные дубли и покажет спорные совпадения.</p>
+            </div>
+          </div>
+          <div class="section-top">
+            <h2>Подключения</h2>
+            <button type="button" id="refresh" class="button subtle"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg> Обновить</button>
+          </div>
+          <div class="device-grid">
+            <article class="card device-card" id="android-device">
+              <div class="device-top"><span class="device-symbol android-symbol" aria-hidden="true"><svg><use href="#icon-android"></use></svg></span><span class="status" id="android-state">Проверяем</span></div>
+              <h3>Android <small>Источник</small></h3>
+              <p id="android-detail">Подключите Android по USB.</p>
+              <div class="quick-actions" id="android-actions" hidden>
+                <button type="button" class="text-button" id="install-android" hidden>Подготовить телефон</button>
+                <button type="button" class="text-button" id="choose-adb" hidden>Указать adb.exe</button>
+                <button type="button" class="text-button" data-support="android-adb">Настройка USB</button>
+              </div>
+            </article>
+            <article class="card device-card" id="iphone-device">
+              <div class="device-top"><span class="device-symbol apple-symbol" aria-hidden="true"><svg><use href="#icon-apple"></use></svg></span><span class="status" id="iphone-state">Проверяем</span></div>
+              <h3>iPhone <small>Получатель</small></h3>
+              <p id="iphone-detail">Выберите способ подключения iPhone.</p>
+              <div class="quick-actions">
+                <button type="button" class="text-button" id="setup-iphone" data-iphone-setup>Настроить iPhone</button>
+              </div>
+            </article>
+            <article class="card device-card" id="telegram-device">
+              <div class="device-top"><span class="device-symbol telegram-symbol" aria-hidden="true"><svg><use href="#icon-telegram"></use></svg></span><span class="status" id="telegram-state">Дополнительно</span></div>
+              <h3>Telegram <small>По желанию</small></h3>
+              <p id="telegram-detail">Загрузите контакты из аккаунта или файла JSON.</p>
+              <div class="quick-actions">
+                <button type="button" class="text-button" data-telegram>Получить контакты</button>
+                <button type="button" class="text-button" data-choose="telegram">Выбрать JSON</button>
+              </div>
+            </article>
+          </div>
+          <div class="card command-bar">
+            <span class="command-icon"><svg class="icon" aria-hidden="true"><use href="#icon-checklist"></use></svg></span>
+            <div>
+              <h3>Проверка перед переносом</h3>
+              <p id="usb-hint">Подключите Android и выберите источник контактов iPhone.</p>
+            </div>
+            <button type="button" id="scan-usb" class="button primary"><span id="scan-usb-label">Сравнить контакты</span> <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          </div>
+          <p id="device-notice" class="notice" role="status" hidden></p>
+          <div class="secondary-actions">
+            <button type="button" class="button outline" data-view="files"><svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg> Перенос из файлов</button>
+            <button type="button" class="button subtle" id="demo"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg> Проверить на примере</button>
+          </div>
+        </section>
+
+        <section id="files-view" class="screen" aria-labelledby="files-title" hidden>
+          <div class="page-heading">
+            <h1 id="files-title" tabindex="-1">Перенос из файлов</h1>
+            <p>Выберите файлы или перетащите их на нужные строки. Чтобы учесть локальные контакты iPhone, добавьте файл VCF с этими контактами.</p>
+          </div>
+          <div class="card file-panel">
+            <div class="file-row" data-drop="android">
+              <span class="device-symbol android-symbol" aria-hidden="true"><svg><use href="#icon-android"></use></svg></span>
+              <div><h3>Android</h3><p id="android-files">Файлы контактов .vcf</p></div>
+              <button type="button" class="button outline" data-choose="android">Выбрать VCF</button>
+              <button type="button" class="text-button" data-clear="android" hidden>Очистить</button>
+            </div>
+            <div class="file-row" data-drop="telegram">
+              <span class="device-symbol telegram-symbol" aria-hidden="true"><svg><use href="#icon-telegram"></use></svg></span>
+              <div><h3>Telegram</h3><p id="telegram-files">Экспорт списка контактов .json</p></div>
+              <button type="button" class="button outline" data-choose="telegram">Выбрать JSON</button>
+              <button type="button" class="text-button" data-clear="telegram" hidden>Очистить</button>
+            </div>
+            <div class="file-row" data-drop="iphone">
+              <span class="device-symbol apple-symbol" aria-hidden="true"><svg><use href="#icon-apple"></use></svg></span>
+              <div><h3>iPhone</h3><p id="iphone-files">Существующие контакты .vcf</p></div>
+              <button type="button" class="button outline" data-choose="iphone">Выбрать VCF</button>
+              <button type="button" class="text-button" data-clear="iphone" hidden>Очистить</button>
+            </div>
+            <label class="check"><input type="checkbox" id="empty-iphone"> На iPhone пока нет контактов</label>
+            <label class="check" id="use-connected-wrap" hidden><input type="checkbox" id="use-connected-iphone"> Прочитать контакты подключённого iPhone</label>
+            <div class="file-end">
+              <label class="field">Номера без кода страны
+                <select id="country"><option value="RU">Россия (+7)</option><option value="">Не угадывать код</option></select>
+              </label>
+              <button type="button" class="button primary" id="compare-files">Сравнить контакты <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+            </div>
+          </div>
+          <p id="file-notice" class="notice" role="status" hidden></p>
+        </section>
+
+        <section id="review-view" class="screen" aria-labelledby="review-title" hidden>
+          <div class="page-heading review-heading">
+            <div><h1 id="review-title" tabindex="-1">Результат сравнения</h1><p id="review-summary"></p></div>
+            <div class="button-group review-tools">
+              <button type="button" id="refresh-target" class="button outline" hidden>Обновить сравнение</button>
+              <button type="button" id="save-session" class="button outline" hidden>Сохранить сеанс</button>
+            </div>
+          </div>
+          <p id="review-notice" class="notice" role="status" hidden></p>
+          <div id="no-review" class="card empty-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-checklist"></use></svg>
+            <h2>Начните со списка контактов</h2>
+            <p>Подключите телефоны или загрузите их файлы.</p>
+            <button type="button" class="button outline" data-view="devices">К устройствам</button>
+          </div>
+          <div id="review-content" hidden>
+            <div class="result-grid" role="group" aria-label="Категории результата">
+              <button type="button" class="result-card" data-category="fresh" aria-pressed="false"><span>Новые</span><strong id="fresh-count">0</strong><small>Готовы к переносу</small></button>
+              <button type="button" class="result-card" data-category="review" aria-pressed="false"><span>Под вопросом</span><strong id="review-count">0</strong><small id="review-count-note">Требуют решения</small></button>
+              <button type="button" class="result-card" data-category="duplicates" aria-pressed="false"><span>Точные дубли</span><strong id="duplicates-count">0</strong><small>Исключены</small></button>
+            </div>
+            <div class="card review-list">
+              <div class="list-tools">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                <input id="search" type="search" aria-label="Поиск контактов" placeholder="Поиск по имени, номеру или нику">
+                <select id="decision-filter" aria-label="Показывать спорные контакты">
+                  <option value="all">Все спорные</option><option value="pending">Ожидают решения</option><option value="include">Перенести</option><option value="skip">Пропущенные</option>
+                </select>
+              </div>
+              <div id="contact-list"></div>
+              <button type="button" id="more" class="button subtle more" hidden>Показать ещё</button>
+            </div>
+            <div class="card command-bar review-actions">
+              <div><h3 id="ready-count"></h3><p id="ready-detail"></p></div>
+              <div class="button-group">
+                <button type="button" id="backup" class="button outline">Копия iPhone</button>
+                <button type="button" id="preview" class="button primary">Посмотреть перенос <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="history-view" class="screen" aria-labelledby="history-title" hidden>
+          <div class="page-heading"><h1 id="history-title" tabindex="-1">История операций</h1><p>Здесь хранятся дата, способ переноса и число контактов. Имена и номера в историю не попадают.</p></div>
+          <div class="card empty-card" id="saved-box" hidden>
+            <h2>Незавершённый сеанс</h2>
+            <p>Продолжите проверку с последних сохранённых решений.</p>
+            <div class="button-group"><button type="button" id="resume" class="button primary">Продолжить</button><button type="button" id="forget-session" class="button outline">Удалить сохранение</button></div>
+          </div>
+          <div class="card history-list" id="history-list"></div>
+          <p id="history-notice" class="notice" role="status" hidden></p>
+        </section>
+
+        <section id="help-view" class="screen" aria-labelledby="help-title" hidden>
+          <div class="page-heading"><h1 id="help-title" tabindex="-1">Подготовка к переносу</h1><p>Локальные контакты iPhone можно сравнить по USB или через файл VCF. Для работы через iCloud потребуется отдельная настройка.</p></div>
+          <div class="card instructions">
+            <details open><summary>Android по USB</summary><p>Разблокируйте телефон и подключите его кабелем для передачи данных. Разрешите USB-отладку для этого компьютера. Нажмите «Подготовить телефон» и при первом чтении разрешите помощнику доступ к контактам.</p><div class="quick-actions"><button type="button" class="text-button" data-support="android-adb">Скачать Android Platform Tools</button></div></details>
+            <details><summary>iPhone через iCloud</summary><p>Включите «Контакты» в настройках iCloud на iPhone. Отдельно подключите iCloud в «Перелёте» с помощью пароля приложения Apple. Через iCloud доступны только его контакты. Для сравнения с локальными списками iPhone, Gmail или Exchange используйте USB или экспортируйте нужные списки в VCF.</p><div class="quick-actions"><button type="button" class="text-button" data-iphone-setup data-mode="icloud">Подключить iCloud</button><button type="button" class="text-button" data-support="icloud-contacts">Настройки iPhone</button></div></details>
+            <details><summary>iPhone по USB</summary><p>Для сравнения локальных контактов установите Apple Devices в Windows и подписанную сборку помощника на iPhone. Подключите телефон по USB, откройте помощник, дайте полный доступ к контактам и введите код в «Перелёте». Проект помощника для Xcode входит в комплект.</p><div class="quick-actions"><button type="button" class="text-button" data-iphone-setup data-mode="usb">Подключить по USB</button><button type="button" class="text-button" data-support="ios-helper">Открыть исходники помощника</button></div></details>
+            <details><summary>Контакты Telegram</summary><p>В Telegram Desktop откройте «Настройки» → «Продвинутые настройки» → «Экспорт данных из Telegram». Отметьте «Список контактов», выберите JSON и откройте result.json в приложении. Если нужно сравнить @username, нажмите «Получить контакты» на главном экране и следуйте подсказкам помощника.</p></details>
+            <details><summary>Файлы контактов</summary><p>На Android откройте «Google Контакты» → «Управление контактами» → «Экспорт в файл». На iPhone откройте «Контакты» → «Списки», удерживайте нужный список и выберите «Экспортировать». Для сравнения загрузите полученные файлы VCF в разделе «Файлы».</p><div class="quick-actions"><button type="button" class="text-button" data-support="icloud">Открыть контакты iCloud</button></div></details>
+          </div>
+          <p id="help-notice" class="notice" role="status" hidden></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="iphone-dialog" aria-labelledby="iphone-dialog-title">
+    <div class="dialog-inner">
+      <div class="section-top"><h2 id="iphone-dialog-title">Подключение iPhone</h2><button class="button subtle close" type="button" id="close-iphone-setup" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div>
+      <div class="button-group iphone-options" role="group" aria-label="Способ подключения">
+        <button type="button" class="button outline" data-iphone-mode="icloud" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-cloud"></use></svg> Через iCloud</button>
+        <button type="button" class="button outline" data-iphone-mode="usb" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-usb"></use></svg> По USB</button>
+      </div>
+      <form id="iphone-connect-form">
+        <section class="iphone-fields" data-iphone-panel="icloud">
+          <p>Включите синхронизацию контактов iCloud на iPhone. Приложение сравнит и запишет контакты только в iCloud. Чтобы учесть локальные контакты iPhone, используйте USB или их файл VCF.</p>
+          <label for="icloud-email">Почта Аккаунта Apple</label>
+          <input id="icloud-email" type="email" placeholder="name@example.com" autocomplete="off" spellcheck="false">
+          <label for="icloud-password">Пароль приложения Apple</label>
+          <input id="icloud-password" type="password" maxlength="64" autocomplete="off" spellcheck="false">
+          <div class="quick-actions"><button type="button" class="text-button" data-support="apple-password">Создать пароль приложения</button><button type="button" class="text-button" data-support="icloud-contacts">Включить контакты iCloud</button></div>
+        </section>
+        <section class="iphone-fields" data-iphone-panel="usb" hidden>
+          <p>Для доступа к локальным контактам установите на iPhone подписанную сборку помощника из Xcode. Подключите iPhone, нажмите «Доверять» и откройте помощник. Подключать iCloud отдельно не нужно.</p>
+          <label for="iphone-pair-code">Код в помощнике на iPhone</label>
+          <input id="iphone-pair-code" type="text" maxlength="12" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false">
+          <div class="quick-actions"><button type="button" class="text-button" data-support="apple-devices">Установить Apple Devices</button><button type="button" class="text-button" data-support="ios-helper">Исходники для Xcode</button></div>
+        </section>
+        <p id="iphone-connect-notice" class="notice" role="status" hidden></p>
+        <div class="button-group dialog-actions">
+          <button type="button" class="button outline" id="disconnect-iphone" hidden>Отключить</button>
+          <button type="submit" class="button primary" id="connect-iphone">Подключить iCloud</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="transfer-dialog" aria-labelledby="transfer-title">
+    <div class="dialog-inner">
+      <div class="section-top"><h2 id="transfer-title">Перед переносом</h2><button class="button subtle close" type="button" id="close-preview" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div>
+      <p id="transfer-summary"></p>
+      <div id="preview-list" class="preview-list"></div>
+      <progress id="write-progress" aria-label="Проверено в iCloud" hidden></progress>
+      <p id="preview-notice" class="notice" role="status" hidden></p>
+      <div class="button-group dialog-actions">
+        <button type="button" id="transfer-save" class="button outline">Сохранить VCF</button>
+        <button type="button" id="transfer-write" class="button primary">Записать на iPhone</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

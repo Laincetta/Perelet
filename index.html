@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Перелёт — перенос контактов на iPhone</title>
+  <!-- STYLE -->
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span>Перелёт</a>
+      <span class="privacy"><span aria-hidden="true"></span>Файлы обрабатываются локально</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Контакты на новый iPhone</h1>
+      <p>Программа подготовит новые контакты к импорту, пропустит точные дубли и покажет похожие записи, чтобы вы могли решить, какие оставить.</p>
+    </section>
+    <div class="setup">
+      <section class="panel source-panel" aria-labelledby="source-title">
+        <h2 id="source-title">Файлы контактов</h2>
+        <form id="setup-form">
+          <div class="file-row">
+            <div class="file-meta">
+              <label class="file-title" for="android-file">Android</label>
+              <span class="file-summary" id="android-summary">Один или несколько файлов .vcf</span>
+            </div>
+            <input id="android-file" class="file-input" type="file" accept=".vcf,.vcard,text/vcard,text/x-vcard" aria-describedby="android-summary" multiple>
+            <label class="button secondary file-picker" for="android-file" aria-hidden="true">Выбрать</label>
+          </div>
+          <div class="file-row">
+            <div class="file-meta">
+              <label class="file-title" for="telegram-file">Telegram</label>
+              <span class="file-summary" id="telegram-summary">Файлы экспорта .json</span>
+            </div>
+            <input id="telegram-file" class="file-input" type="file" accept=".json,application/json" aria-describedby="telegram-summary" multiple>
+            <label class="button secondary file-picker" for="telegram-file" aria-hidden="true">Выбрать</label>
+          </div>
+          <div class="file-row">
+            <div class="file-meta">
+              <label class="file-title" for="iphone-file">Контакты на iPhone</label>
+              <span class="file-summary" id="iphone-summary">Существующие контакты .vcf для поиска дублей</span>
+            </div>
+            <input id="iphone-file" class="file-input" type="file" accept=".vcf,.vcard,text/vcard,text/x-vcard" aria-describedby="iphone-summary" multiple>
+            <label class="button secondary file-picker" for="iphone-file" aria-hidden="true">Выбрать</label>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="empty-iphone"> На iPhone пока нет контактов</label>
+          <div class="form-footer">
+            <div class="country-field">
+              <label for="country">Номера без кода страны</label>
+              <select id="country">
+                <option value="RU">Россия (+7)</option>
+                <option value="">Не угадывать код страны</option>
+              </select>
+            </div>
+            <button type="submit" class="button primary" id="compare">Сравнить контакты</button>
+          </div>
+          <p id="form-message" class="form-message" role="status" hidden></p>
+        </form>
+      </section>
+      <aside class="panel help-panel" aria-labelledby="help-title">
+        <h2 id="help-title">Где взять файлы</h2>
+        <details open>
+          <summary>Android</summary>
+          <p>В Google Контактах откройте «Управление контактами» → «Экспорт в файл». Выберите все нужные аккаунты и сохраните файл .vcf.</p>
+        </details>
+        <details>
+          <summary>Telegram</summary>
+          <p>В Telegram Desktop откройте «Настройки» → «Продвинутые настройки» → «Экспорт данных из Telegram». Выберите список контактов и формат JSON. Загрузите <code>result.json</code>.</p>
+          <p>Для сравнения по @username можно дополнительно загрузить файл, полученный через <code>telegram_export.py</code>. Команды есть в инструкции рядом с программой.</p>
+        </details>
+        <details>
+          <summary>iPhone</summary>
+          <p>Откройте «Контакты» → «Списки», нажмите и удерживайте нужный список, затем выберите «Экспортировать». Сохраните все поля. Если контакты есть в нескольких списках, выгрузите каждый.</p>
+        </details>
+      </aside>
+    </div>
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title" tabindex="-1">Результат сравнения</h2>
+          <p id="result-summary"></p>
+        </div>
+        <div class="export-actions">
+          <a id="download-again" class="button secondary" hidden>Скачать последний VCF снова</a>
+          <button type="button" class="button primary" id="download">Скачать VCF</button>
+        </div>
+      </div>
+      <p id="export-message" class="export-message" role="status" hidden></p>
+      <div class="panel results-panel">
+        <div class="filter">
+          <div class="categories" aria-label="Группа контактов">
+            <button type="button" data-category="review" aria-pressed="false">Под вопросом <span></span></button>
+            <button type="button" data-category="fresh" aria-pressed="false">Новые <span></span></button>
+            <button type="button" data-category="duplicates" aria-pressed="false">Дубли <span></span></button>
+          </div>
+          <input type="search" id="search" placeholder="Поиск по контактам" aria-label="Поиск по контактам">
+        </div>
+        <div id="contact-list"></div>
+        <button type="button" class="button secondary more" id="show-more" hidden>Показать ещё</button>
+      </div>
+      <p class="import-note">На компьютере откройте «Контакты» на iCloud.com, нажмите «Добавить» → «Импорт контакта» и выберите скачанный VCF. На iPhone включите синхронизацию «Контактов» с iCloud.</p>
+    </section>
+    <noscript><p class="form-message">Включите JavaScript в браузере, чтобы сравнить контакты.</p></noscript>
+  </main>
+  <!-- SCRIPT -->
+</body>
+</html>
